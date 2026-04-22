@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: taskmanager
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:taskmanager}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+
+  liquibase:
+    change-log: classpath:db/migration/db.changelog-master.xml
+    enabled: true
+
+openai:
+  api:
+    key: ${OPENAI_API_KEY:test-key-for-development}
+    url: https://api.openai.com/v1/chat/completions
+    timeout: 15
+    model: gpt-3.5-turbo
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.taskmanager: DEBUG
